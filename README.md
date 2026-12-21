@@ -4,29 +4,15 @@ CE2007 Assignment: a C# console system to add, update, search, sort, and save pl
 
 
 
-\## Purpose
+## Purpose 
 
+## Features 
 
+## How to Run
 
-\## Features
+## Design Choices
 
+## Diagrams
+![Class Diagram](docs/class-diagram.png)
 
-
-\## How to Run
-
-(Coming soon)
-
-
-
-\## Design Choices
-
-(Coming soon)
-
-
-
-\## Diagrams
-
-!\[Class Diagram](docs/class-diagram.png)
-
-!\[Sequence Diagram](docs/sequence-diagram.png)
-
+![Sequence Diagram](docs/sequence-diagram.png)
