@@ -1,17 +1,15 @@
 ﻿using System;
 
-//namespace GamePlayerStatsManager.Domain
-//{
-//    public abstract class BaseEntity
-//    {
-//    //1. Id
-//    protected int, DateTime {  get; set; }
+namespace GamePlayerStatsManager.Domain
+{
+    public abstract class BaseEntity
+    {
+        protected int Id {  get; set; }
+        protected DateTime CreatedAt { get; set; }
 
-//    //2. CreatedAt
-//    protected int Level { get; set; }
+        public int GetId () { return Id; }
+    }
+}
 
-//     //3. GetId method
-//     public   GetId()
-//    }
 
-//}
+ 
