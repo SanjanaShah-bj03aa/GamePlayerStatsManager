@@ -1,0 +1,21 @@
+﻿using System;
+
+namespace GamePlayerStatsManager.Domain
+{
+    public class PlayerGameStats : BaseEntity
+    {
+        public int PlayerId { get; set; }
+        public int GameId { get; set; }
+        public double HoursPlayed { get; set; }
+        public int HighScore { get; set; }
+        public DateTime LastPlayed { get; set; }
+
+
+        public PlayerGameStats(int playerId, int gameId)
+        {
+            PlayerId = playerId;
+            GameId = gameId;
+            LastPlayed = DateTime.Now;
+        }
+    }
+}
