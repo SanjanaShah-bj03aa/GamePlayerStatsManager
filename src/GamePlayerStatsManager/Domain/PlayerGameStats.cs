@@ -17,5 +17,12 @@ namespace GamePlayerStatsManager.Domain
             GameId = gameId;
             LastPlayed = DateTime.Now;
         }
+            public void UpdateHighScore(int score)
+        {
+            if (score > HighScore)
+            {
+                HighScore = score;
+            }
+        }
     }
 }
