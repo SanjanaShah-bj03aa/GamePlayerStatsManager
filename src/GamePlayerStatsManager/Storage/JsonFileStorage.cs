@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using GamePlayerStatsManager.Interfaces;
+using GamePlayerStatsManager.Exceptions;
 
 namespace GamePlayerStatsManager.Storage
 {
@@ -8,18 +9,33 @@ namespace GamePlayerStatsManager.Storage
         private readonly string _folder = "data";
         public string Read(string fileName)
         {
-            string path = Path.Combine(_folder, fileName);
-            if (!File.Exists(path))
-                return string.Empty;
+            try
+            {
+                string path = Path.Combine(_folder, fileName);
+                if (!File.Exists(path))
+                    return string.Empty;
 
-            return File.ReadAllText(path);
+                return File.ReadAllText(path);
+            }
+            catch(IOException)
+            {
+                throw new StorageException();
+            }
+
         }
 
         public void Write(string fileName, string content)
         {
-            Directory.CreateDirectory(_folder);
-            string path = Path.Combine(_folder, fileName);
-            File.WriteAllText(path, content);
+            try
+            {
+                Directory.CreateDirectory(_folder);
+                string path = Path.Combine(_folder, fileName);
+                File.WriteAllText(path, content);
+            }
+            catch (IOException)
+            {
+                throw new StorageException();
+            }
         }
     }
 }
