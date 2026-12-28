@@ -16,7 +16,11 @@ namespace GamePlayerStatsManager.Repositories
         }
         public void Add(Player item)
         {
-            throw new NotImplementedException();
+            List<Player> players = GetAll();
+            item.Id = players.Count + 1;
+            players.Add(item);
+            string json = JsonSerializer.Serialize(players);
+            _storage.Write(_fileName, json);
         }
 
         public List<Player> GetAll()
