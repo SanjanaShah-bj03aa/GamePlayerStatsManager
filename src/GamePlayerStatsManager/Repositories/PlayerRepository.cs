@@ -1,4 +1,5 @@
 ﻿using GamePlayerStatsManager.Domain;
+using GamePlayerStatsManager.Exceptions;
 using GamePlayerStatsManager.Interfaces;
 using System.Collections.Generic;
 using System.Text.Json;
@@ -38,12 +39,32 @@ namespace GamePlayerStatsManager.Repositories
 
         public Player GetById(int id)
         {
-            throw new NotImplementedException();
+            List<Player> players = GetAll();
+            foreach (Player p in players)
+
+            {
+                if (p.Id == id)
+                {
+                    return p;
+                }
+            }
+            throw new PlayerNotFoundException();
         }
 
         public void Update(Player item)
         {
-            throw new NotImplementedException();
+            List<Player> players = GetAll();
+            for (int i = 0; i < players.Count; i++)
+            {
+                if (players[i].Id == item.Id)
+                {
+                    players[i] = item;
+                    string json = JsonSerializer.Serialize(players);
+                    _storage.Write(_fileName, json);
+                    return;
+                }
+            }
+            throw new PlayerNotFoundException();
         }
     }
 }
