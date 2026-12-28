@@ -4,12 +4,11 @@ namespace GamePlayerStatsManager.Domain
 {
     public abstract class BaseEntity
     {
-        protected int Id {  get; set; }
-        protected DateTime CreatedAt { get; set; }
+        public int Id {  get; set; }
+        public DateTime CreatedAt { get; set; }
 
         public int GetId () { return Id; }
     }
 }
-
 
  
