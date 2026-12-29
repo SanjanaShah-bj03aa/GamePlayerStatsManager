@@ -23,5 +23,36 @@ namespace GamePlayerStatsManager.Managers
             _statsRepository = statsRepository;
             _logger = logger;
         }
+        public void RecordGameplay(int playerId, int gameId, double hours, int score)
+        {
+            _playerRepository.GetById(playerId);
+            _gameRepository.GetById(gameId);
+
+            if (hours <= 0 || score < 0)
+            {
+                throw new ValidationException();
+            }
+
+            PlayerGameStats? stats = null;
+            foreach (PlayerGameStats s in _statsRepository.GetAll())
+            {
+                if (s.PlayerId == playerId && s.GameId == gameId)
+                {
+                    stats = s;
+                }
+                if (stats == null)
+                {
+                    stats = new PlayerGameStats(playerId, gameId);
+                    _statsRepository.Add(stats);
+                }
+
+                stats.AddPlayTime(hours);
+                stats.UpdateHighScore(score);
+                _statsRepository.Update(stats);
+            }
+
+
+        }
+
     }
 }
