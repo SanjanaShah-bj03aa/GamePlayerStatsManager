@@ -51,7 +51,7 @@ namespace GamePlayerStatsManager.Managers
                 _statsRepository.Update(stats);
             }
 
-
+            _logger.LogAction("Gameplay recorded");
         }
 
     }
