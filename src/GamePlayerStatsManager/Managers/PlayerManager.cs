@@ -32,5 +32,29 @@ namespace GamePlayerStatsManager.Managers
         {
             return _repository.GetAll();
         }
+
+        public Player FindPlayer(string username)
+        {
+            List<Player> players = _repository.GetAll();
+            foreach (Player p in players)
+            {
+                if (p.Username == username)
+                {
+                    return p;
+                }
+            }
+            throw new PlayerNotFoundException();
+        }
+
+        public void EditPlayer(Player player)
+        {
+            if (string.IsNullOrWhiteSpace(player.Username))
+            {
+                throw new ValidationException();
+            }
+
+            _repository.Update(player);
+            _logger.LogAction("Player updated");
+        }
     }
 }
