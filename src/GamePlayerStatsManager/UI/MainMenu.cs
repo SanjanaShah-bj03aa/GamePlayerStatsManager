@@ -53,6 +53,9 @@ namespace GamePlayerStatsManager.UI
                     case "1":
                         RegisterPlayer();
                         break;
+                    case "2":
+                        ListPlayers();
+                        break;
                     case "0":
                         running = false;
                         break;
@@ -62,8 +65,24 @@ namespace GamePlayerStatsManager.UI
                 }
             }
         }
+                private void ListPlayers()
+        {
+            var players = _playerManager.ListPlayers();
+            if (players.Count == 0)
+            {
+                Console.WriteLine("No players yet.");
+                return;
+            }
 
-
-
+            foreach (Player p in players)
+            {
+                Console.WriteLine(p.Id + " - " + p.Username);
+            }
+        }
     }
 }
+
+
+
+
+
