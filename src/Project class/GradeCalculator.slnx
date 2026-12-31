@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../GradeCalculatorTests/GradeCalculatorTests.csproj" />
+  <Project Path="Project class.csproj" />
+</Solution>
