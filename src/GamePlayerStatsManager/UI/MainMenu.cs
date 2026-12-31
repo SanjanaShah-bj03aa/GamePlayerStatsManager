@@ -2,6 +2,7 @@
 using GamePlayerStatsManager.Domain;
 using GamePlayerStatsManager.Interfaces;
 using GamePlayerStatsManager.Managers;
+using GamePlayerStatsManager.Exceptions;
 
 namespace GamePlayerStatsManager.UI
 {
@@ -20,6 +21,21 @@ namespace GamePlayerStatsManager.UI
             _mostActiveReport = mostActiveReport;
             _highestScoreReport = highestScoreReport;
         }
+        private void RegisterPlayer()
+        {
+            Console.Write("Enter username: ");
+            string? username = Console.ReadLine();
+
+            try
+            {
+                _playerManager.RegisterPlayer(new Player(username ?? ""));
+                Console.WriteLine("Player registered.");
+            }
+            catch (ValidationException)
+            {
+                Console.WriteLine("Username cannot be empty.");
+            }
+        }
         public void Run()
         {
             bool running = true;
@@ -33,6 +49,10 @@ namespace GamePlayerStatsManager.UI
 
                 switch (choice)
                 {
+
+                    case "1":
+                        RegisterPlayer();
+                        break;
                     case "0":
                         running = false;
                         break;
