@@ -33,7 +33,7 @@ namespace GamePlayerStatsManager.UI
             }
             catch (ValidationException)
             {
-                Console.WriteLine("Username cannot be empty.");
+                Console.WriteLine("Invalid or duplicate username.");
             }
         }
         public void Run()

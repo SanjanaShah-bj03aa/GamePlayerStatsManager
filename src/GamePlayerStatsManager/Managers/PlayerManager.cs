@@ -23,7 +23,13 @@ namespace GamePlayerStatsManager.Managers
             {
                 throw new ValidationException();
             }
-
+            foreach (Player existing in _repository.GetAll())
+            {
+                if (existing.Username == player.Username)
+                {
+                    throw new ValidationException();
+                }
+            }
             _repository.Add(player);
             _logger.LogAction("Player registered");
         }
