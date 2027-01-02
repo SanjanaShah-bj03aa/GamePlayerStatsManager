@@ -43,6 +43,7 @@ namespace GamePlayerStatsManager.UI
             {
                 Console.WriteLine("1. Register player");
                 Console.WriteLine("2. List players");
+                Console.WriteLine("3. Add game");
                 Console.WriteLine("0. Exit");
                 Console.Write("Choose: ");
                 string? choice = Console.ReadLine();
@@ -56,6 +57,9 @@ namespace GamePlayerStatsManager.UI
                     case "2":
                         ListPlayers();
                         break;
+                    case "3":
+                        AddGame();
+                        break;
                     case "0":
                         running = false;
                         break;
@@ -65,7 +69,7 @@ namespace GamePlayerStatsManager.UI
                 }
             }
         }
-                private void ListPlayers()
+        private void ListPlayers()
         {
             var players = _playerManager.ListPlayers();
             if (players.Count == 0)
@@ -79,8 +83,27 @@ namespace GamePlayerStatsManager.UI
                 Console.WriteLine(p.Id + " - " + p.Username);
             }
         }
+
+
+            private void AddGame()
+        {
+            Console.Write("Enter title: ");
+            string? title = Console.ReadLine();
+            Console.Write("Enter genre: ");
+            string? genre = Console.ReadLine();
+
+            try
+            {
+                _gameManager.AddGame(new Game(title ?? "", genre ?? ""));
+                Console.WriteLine("Game added.");
+            }
+            catch (ValidationException)
+            {
+                Console.WriteLine("Invalid game.");
+            }
+        }
     }
-}
+ }
 
 
 
