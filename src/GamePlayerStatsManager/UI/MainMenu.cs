@@ -46,6 +46,8 @@ namespace GamePlayerStatsManager.UI
                 Console.WriteLine("3. Add game");
                 Console.WriteLine("4. List games");
                 Console.WriteLine("5. Record gameplay");
+                Console.WriteLine("6. Most active report");
+                Console.WriteLine("7. Highest score report");
                 Console.WriteLine("0. Exit");
                 Console.Write("Choose: ");
                 string? choice = Console.ReadLine();
@@ -67,6 +69,12 @@ namespace GamePlayerStatsManager.UI
                         break;
                     case "5":
                         RecordGameplay();
+                        break;
+                    case "6":
+                        ShowReport(_mostActiveReport);
+                        break;
+                    case "7":
+                        ShowReport(_highestScoreReport);
                         break;
                     case "0":
                         running = false;
@@ -126,7 +134,7 @@ namespace GamePlayerStatsManager.UI
             }
         }
 
-            private void RecordGameplay()
+        private void RecordGameplay()
         {
             try
             {
@@ -159,8 +167,14 @@ namespace GamePlayerStatsManager.UI
                 Console.WriteLine("Hours must be above 0 and score cannot be negative.");
             }
         }
+
+            private void ShowReport(IReport report)
+        {
+            Console.WriteLine(report.GenerateReport());
+        }
     }
     }
+    
     
  
 

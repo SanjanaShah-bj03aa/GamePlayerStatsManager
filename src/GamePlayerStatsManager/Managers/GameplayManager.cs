@@ -40,19 +40,20 @@ namespace GamePlayerStatsManager.Managers
                 {
                     stats = s;
                 }
-                if (stats == null)
-                {
-                    stats = new PlayerGameStats(playerId, gameId);
-                    _statsRepository.Add(stats);
-                }
-
-                stats.AddPlayTime(hours);
-                stats.UpdateHighScore(score);
-                _statsRepository.Update(stats);
             }
+
+            if (stats == null)
+            {
+                stats = new PlayerGameStats(playerId, gameId);
+                _statsRepository.Add(stats);
+            }
+
+            stats.AddPlayTime(hours);
+            stats.UpdateHighScore(score);
+            _statsRepository.Update(stats);
 
             _logger.LogAction("Gameplay recorded");
         }
-
     }
 }
+ 

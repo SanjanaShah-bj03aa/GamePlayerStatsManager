@@ -22,7 +22,7 @@ namespace GamePlayerStatsManager.Reports
             string result = "Highest scores:" + Environment.NewLine;
             foreach (PlayerGameStats s in stats)
             {
-                result = result + "Player " + s.HighScore + " points" + Environment.NewLine;
+                result = result + "Player " + s.PlayerId + " - " + s.HighScore + " points" + Environment.NewLine;
             }
             return result;
         }
