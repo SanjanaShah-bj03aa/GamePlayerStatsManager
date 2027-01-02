@@ -44,6 +44,8 @@ namespace GamePlayerStatsManager.UI
                 Console.WriteLine("1. Register player");
                 Console.WriteLine("2. List players");
                 Console.WriteLine("3. Add game");
+                Console.WriteLine("4. List games");
+                Console.WriteLine("5. Record gameplay");
                 Console.WriteLine("0. Exit");
                 Console.Write("Choose: ");
                 string? choice = Console.ReadLine();
@@ -59,6 +61,12 @@ namespace GamePlayerStatsManager.UI
                         break;
                     case "3":
                         AddGame();
+                        break;
+                    case "4":
+                        ListGames();
+                        break;
+                    case "5":
+                        RecordGameplay();
                         break;
                     case "0":
                         running = false;
@@ -85,7 +93,7 @@ namespace GamePlayerStatsManager.UI
         }
 
 
-            private void AddGame()
+        private void AddGame()
         {
             Console.Write("Enter title: ");
             string? title = Console.ReadLine();
@@ -102,8 +110,59 @@ namespace GamePlayerStatsManager.UI
                 Console.WriteLine("Invalid game.");
             }
         }
+
+        private void ListGames()
+        {
+            var games = _gameManager.ListGames();
+            if (games.Count == 0)
+            {
+                Console.WriteLine("No games yet.");
+                return;
+            }
+
+            foreach (Game g in games)
+            {
+                Console.WriteLine(g.Id + " - " + g.Title + " (" + g.Genre + ")");
+            }
+        }
+
+            private void RecordGameplay()
+        {
+            try
+            {
+                Console.Write("Player ID: ");
+                int playerId = int.Parse(Console.ReadLine() ?? "");
+                Console.Write("Game ID: ");
+                int gameId = int.Parse(Console.ReadLine() ?? "");
+                Console.Write("Hours played: ");
+                double hours = double.Parse(Console.ReadLine() ?? "");
+                Console.Write("Score: ");
+                int score = int.Parse(Console.ReadLine() ?? "");
+
+                _gameplayManager.RecordGameplay(playerId, gameId, hours, score);
+                Console.WriteLine("Gameplay recorded.");
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Please enter numbers only.");
+            }
+            catch (PlayerNotFoundException)
+            {
+                Console.WriteLine("Player not found.");
+            }
+            catch (GameNotFoundException)
+            {
+                Console.WriteLine("Game not found.");
+            }
+            catch (ValidationException)
+            {
+                Console.WriteLine("Hours must be above 0 and score cannot be negative.");
+            }
+        }
     }
- }
+    }
+    
+ 
 
 
 
